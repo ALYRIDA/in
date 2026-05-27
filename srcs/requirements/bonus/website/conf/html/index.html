@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Rida Areslan | Software Developer &amp; 42 Student</title>
+  <meta name="description" content="Portfolio of Ali Rida Areslan. Software Developer and 42 Beirut Student (Level 6), specializing in system-level C projects, autonomous robotics, and responsive web platforms.">
+  <meta property="og:title" content="Ali Rida Areslan | Software Developer">
+  <meta property="og:description" content="Software Developer and 42 Beirut Student building system-level projects, autonomous robots, and responsive web platforms.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-DPIjnqhd.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DMtpHb7k.css">
+</head>
+<body class="bg-surface text-body font-body antialiased overflow-x-hidden">
+
+  <!-- ========================================
+       NAVIGATION
+       ======================================== -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full z-50" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
+      <a href="#hero" class="font-display font-bold text-xl text-heading tracking-tight hover:text-accent transition-colors duration-300" id="nav-logo">
+        Ali Rida Areslan
+      </a>
+      <div class="hidden md:flex items-center gap-8" id="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden relative w-10 h-10 flex items-center justify-center" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line hamburger-line-1"></span>
+        <span class="hamburger-line hamburger-line-2"></span>
+        <span class="hamburger-line hamburger-line-3"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-surface/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-500" aria-hidden="true">
+    <a href="#about" class="mobile-nav-link font-display text-3xl font-bold text-heading">About</a>
+    <a href="#skills" class="mobile-nav-link font-display text-3xl font-bold text-heading">Skills</a>
+    <a href="#experience" class="mobile-nav-link font-display text-3xl font-bold text-heading">Experience</a>
+    <a href="#projects" class="mobile-nav-link font-display text-3xl font-bold text-heading">Projects</a>
+    <a href="#contact" class="mobile-nav-link font-display text-3xl font-bold text-heading">Contact</a>
+  </div>
+
+  <main>
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+      <!-- Animated Background -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-gradient-1"></div>
+        <div class="hero-gradient-2"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-24 pb-16 lg:pt-0 lg:pb-0">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Text Content -->
+          <div class="order-2 lg:order-1">
+            <div class="overflow-hidden">
+              <p class="text-accent font-display font-semibold text-sm tracking-[0.2em] uppercase mb-4 hero-reveal" id="hero-label">
+                Software Developer &amp; 42 Student
+              </p>
+            </div>
+            <div class="overflow-hidden">
+              <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-heading leading-[0.95] hero-reveal" id="hero-name">
+                Ali Rida<br>Areslan
+              </h1>
+            </div>
+            <div class="overflow-hidden">
+              <p class="mt-6 text-lg lg:text-xl text-body max-w-lg leading-relaxed hero-reveal" id="hero-subtitle">
+                Building system-level projects, autonomous robots, and responsive web platforms. Currently at Level 6 in 42 Beirut's Core Curriculum.
+              </p>
+            </div>
+            <div class="mt-10 flex flex-wrap gap-4 hero-reveal" id="hero-cta">
+              <a href="#projects" class="btn-primary" id="cta-projects">
+                <span>View Projects</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="#contact" class="btn-outline" id="cta-contact">
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portrait -->
+          <div class="order-1 lg:order-2 flex justify-center lg:justify-end" id="hero-portrait-wrapper">
+            <div class="hero-portrait">
+              <div class="hero-portrait-glow" aria-hidden="true"></div>
+              <div class="hero-portrait-frame">
+                <img src="/images/hero-portrait.jpg" alt="Ali Rida Areslan - Software Developer" width="420" height="420" class="hero-portrait-img" id="hero-portrait-img" loading="eager">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 hero-reveal" id="scroll-indicator">
+        <span class="text-muted text-xs font-medium tracking-widest uppercase">Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         ABOUT / EDUCATION
+         ======================================== -->
+    <section id="about" class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-label">Background</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1: 42 Beirut -->
+          <div class="edu-card" id="edu-42">
+            <div class="edu-card-accent"></div>
+            <div class="edu-card-content">
+              <div class="flex items-center justify-between mb-4">
+                <span class="edu-date">2025 - Present</span>
+                <span class="edu-badge">Level 6</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-heading mb-2">42 Beirut</h3>
+              <p class="text-body text-sm leading-relaxed">Core Curriculum - Architecture of Digital Technologies Program. Peer-to-peer learning, project-based evaluation system.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Al Manar -->
+          <div class="edu-card" id="edu-almanar">
+            <div class="edu-card-accent"></div>
+            <div class="edu-card-content">
+              <div class="flex items-center justify-between mb-4">
+                <span class="edu-date">2024 - Present</span>
+                <span class="edu-badge">Ts2</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-heading mb-2">Al Manar High Institute</h3>
+              <p class="text-body text-sm leading-relaxed">Informal Technology. Completed Ts1, currently advancing through Ts2.</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Al Nour -->
+          <div class="edu-card" id="edu-alnour">
+            <div class="edu-card-accent"></div>
+            <div class="edu-card-content">
+              <div class="flex items-center justify-between mb-4">
+                <span class="edu-date">2024 - 2025</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-heading mb-2">Al Nour Institute</h3>
+              <p class="text-body text-sm leading-relaxed">Informal Technology. Completed BT1, BT2, and BT3 certifications.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coursework Subsection -->
+        <div class="mt-16" id="coursework">
+          <h3 class="font-display font-bold text-2xl text-heading mb-8">Relevant Coursework &amp; Workshops</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="coursework-card" id="coursework-cyber">
+              <div class="flex items-start gap-4">
+                <div class="coursework-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div>
+                  <p class="text-muted text-xs font-medium mb-1">Nov 2025</p>
+                  <h4 class="font-display font-semibold text-heading mb-2">42 Beirut Cybersecurity Piscine</h4>
+                  <p class="text-body text-sm leading-relaxed">Hands-on training in network security, reverse engineering, web vulnerabilities, and cryptography.</p>
+                </div>
+              </div>
+            </div>
+            <div class="coursework-card" id="coursework-net">
+              <div class="flex items-start gap-4">
+                <div class="coursework-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                </div>
+                <div>
+                  <p class="text-muted text-xs font-medium mb-1">Dec 2025</p>
+                  <h4 class="font-display font-semibold text-heading mb-2">42 Beirut NetPractice</h4>
+                  <p class="text-body text-sm leading-relaxed">Practical experience with IP addressing, subnetting, routing, and network troubleshooting.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         TECHNICAL SKILLS
+         ======================================== -->
+    <section id="skills" class="section bg-surface-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-label">Expertise</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+          <!-- Languages -->
+          <div class="skill-group" id="skill-languages">
+            <h3 class="skill-group-title">Languages</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">C</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">SQL</span>
+            </div>
+          </div>
+
+          <!-- Web Technologies -->
+          <div class="skill-group" id="skill-web">
+            <h3 class="skill-group-title">Web Technologies</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML</span>
+              <span class="skill-chip">CSS</span>
+              <span class="skill-chip">SCSS</span>
+              <span class="skill-chip">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- Developer Tools -->
+          <div class="skill-group" id="skill-tools">
+            <h3 class="skill-group-title">Developer Tools</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Git</span>
+              <span class="skill-chip">GitHub</span>
+              <span class="skill-chip">VS Code</span>
+            </div>
+          </div>
+
+          <!-- Technologies -->
+          <div class="skill-group" id="skill-tech">
+            <h3 class="skill-group-title">Technologies</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Linux</span>
+              <span class="skill-chip">Multithreading</span>
+              <span class="skill-chip">Nmap</span>
+              <span class="skill-chip">Wireshark</span>
+              <span class="skill-chip">VirtualBox</span>
+              <span class="skill-chip">VLAN</span>
+              <span class="skill-chip">JSON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         WORK EXPERIENCE (TIMELINE)
+         ======================================== -->
+    <section id="experience" class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-label">Career</span>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- Timeline Line -->
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <!-- Entry 1: 42 Beirut -->
+          <div class="timeline-entry" id="exp-42">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card-header">
+                <div>
+                  <h3 class="font-display font-bold text-xl text-heading">Software Developer</h3>
+                  <p class="text-accent font-medium text-sm mt-1">42 Beirut &middot; Project-Based</p>
+                </div>
+                <span class="timeline-date">2025 - Present</span>
+              </div>
+              <p class="text-muted text-xs font-medium mt-1 mb-4">Beirut, Lebanon</p>
+              <ul class="timeline-details">
+                <li>Built system-level projects in C, including a Unix shell, multithreaded simulations, and a 3D raycasting engine with collision detection and texture rendering.</li>
+                <li>Applied process management, memory management, synchronization, debugging, and graphics programming across multiple Linux-based projects.</li>
+                <li>Collaborated in peer reviews, testing, and team-based problem-solving throughout the 42 curriculum.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Entry 2: Self-Employed -->
+          <div class="timeline-entry" id="exp-web">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card-header">
+                <div>
+                  <h3 class="font-display font-bold text-xl text-heading">Web Developer</h3>
+                  <p class="text-accent font-medium text-sm mt-1">Self-Employed</p>
+                </div>
+                <span class="timeline-date">2023 - Present</span>
+              </div>
+              <p class="text-muted text-xs font-medium mt-1 mb-4">Beirut, Lebanon</p>
+              <ul class="timeline-details">
+                <li>Designed and developed responsive websites and interactive user interfaces using HTML, CSS, JavaScript, SCSS, and frontend animation techniques.</li>
+                <li>Built real-world web platforms with booking systems, automated email workflows, admin interfaces, and responsive layouts.</li>
+                <li>Used AI-assisted tools to accelerate development workflows while maintaining full control over implementation and design.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Entry 3: Robotics -->
+          <div class="timeline-entry" id="exp-robotics">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card-header">
+                <div>
+                  <h3 class="font-display font-bold text-xl text-heading">Robotics Team Member</h3>
+                  <p class="text-accent font-medium text-sm mt-1">Union of Jabal Amel Municipalities</p>
+                </div>
+                <span class="timeline-date">2017 - 2019</span>
+              </div>
+              <p class="text-muted text-xs font-medium mt-1 mb-4">Taybeh, Lebanon</p>
+              <ul class="timeline-details">
+                <li>Competed in regional and national robotics competitions, achieving 1st place in South Lebanon (X-Challenge) and 2nd place nationally, qualifying for the Arab Championship in Kuwait.</li>
+                <li>Later secured 1st place in Lebanon, qualifying for the World Robotics Competition.</li>
+                <li>Designed, built, and programmed autonomous robots for competitions under strict time constraints.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FEATURED PROJECTS
+         ======================================== -->
+    <section id="projects" class="section bg-surface-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-label">Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Project 1: Minishell -->
+          <a href="https://github.com/ALYRIDA/minishell" target="_blank" rel="noopener noreferrer" class="project-card" id="project-minishell">
+            <div class="project-card-bg project-bg-1" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">Dec 2025</span>
+                <div class="project-tags">
+                  <span class="project-tag">C</span>
+                  <span class="project-tag">Linux</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Minishell</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">Built a custom Unix shell with command execution, pipes, redirections, and signal handling, ensuring memory safety and reliable execution.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 2: AI Threat Detection -->
+          <div class="project-card" id="project-hackathon">
+            <div class="project-card-bg project-bg-2" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">Oct 2025</span>
+                <div class="project-tags">
+                  <span class="project-tag">AI</span>
+                  <span class="project-tag">APIs</span>
+                  <span class="project-tag">Automation</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-3 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">AI Threat Detection</h3>
+                  <span class="project-award">2nd Place</span>
+                </div>
+                <p class="text-sm text-accent font-medium mb-2">42Beirut x Teknologiia Agentic Hackathon</p>
+                <p class="text-body text-sm leading-relaxed">Developed an AI-powered threat detection system using n8n workflows, multiple APIs, and AI models, with a live dashboard.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Solevo.ai -->
+          <a href="https://solevo-ai.com" target="_blank" rel="noopener noreferrer" class="project-card" id="project-solevo">
+            <div class="project-card-bg project-bg-3" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">Mar 2026</span>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">CSS</span>
+                  <span class="project-tag">JavaScript</span>
+                  <span class="project-tag">EmailJS</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Solevo.ai Website</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-xs text-muted font-medium mb-2">solevo-ai.com</p>
+                <p class="text-body text-sm leading-relaxed">Designed a responsive enterprise AI platform with interactive UI, automated booking workflows, and real-time admin/client email notifications.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 4: Philosophers -->
+          <a href="https://github.com/ALYRIDA/Philosophers" target="_blank" rel="noopener noreferrer" class="project-card" id="project-philosophers">
+            <div class="project-card-bg project-bg-4" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">Sep 2025</span>
+                <div class="project-tags">
+                  <span class="project-tag">C</span>
+                  <span class="project-tag">Multithreading</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Philosophers</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">Built a multithreaded simulation using threads and mutexes to manage shared resources and prevent deadlocks and race conditions.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 5: CPP Ford-Johnson Sort -->
+          <a href="https://github.com/ALYRIDA/cpp09-ford-johnson-sort" target="_blank" rel="noopener noreferrer" class="project-card" id="project-cpp09">
+            <div class="project-card-bg project-bg-5" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">May 2026</span>
+                <div class="project-tags">
+                  <span class="project-tag">C++</span>
+                  <span class="project-tag">STL</span>
+                  <span class="project-tag">Algorithms</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Ford-Johnson Sort</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">C++98 implementation of merge-insertion sort with std::vector and std::deque, plus a Bitcoin exchange rate tool and RPN calculator.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 6: Push_swap -->
+          <a href="https://github.com/ALYRIDA/push_swap" target="_blank" rel="noopener noreferrer" class="project-card" id="project-pushswap">
+            <div class="project-card-bg project-bg-6" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">2025</span>
+                <div class="project-tags">
+                  <span class="project-tag">C</span>
+                  <span class="project-tag">Algorithms</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Push_swap</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">Sorting algorithm project optimizing stack operations with two stacks, achieving the fewest possible moves to sort arbitrary integer sets.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 7: Pipex -->
+          <a href="https://github.com/ALYRIDA/pipex" target="_blank" rel="noopener noreferrer" class="project-card" id="project-pipex">
+            <div class="project-card-bg project-bg-7" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">2025</span>
+                <div class="project-tags">
+                  <span class="project-tag">C</span>
+                  <span class="project-tag">Unix</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Pipex</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">Unix pipe implementation simulating shell piping between commands using process forking, file descriptors, and inter-process communication.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 8: Al-Hoda Restaurant -->
+          <a href="https://github.com/ALYRIDA/alhoda" target="_blank" rel="noopener noreferrer" class="project-card" id="project-alhoda">
+            <div class="project-card-bg project-bg-8" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-date">Feb 2026</span>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">CSS</span>
+                  <span class="project-tag">JavaScript</span>
+                </div>
+              </div>
+              <div class="project-card-bottom">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display font-bold text-2xl text-heading">Al-Hoda Restaurant</h3>
+                  <svg class="project-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </div>
+                <p class="text-body text-sm leading-relaxed">Modern restaurant website with admin panel, dynamic menu management, QR code generator, and stunning animations.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CONTACT
+         ======================================== -->
+    <section id="contact" class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title">Contact</h2>
+          <p class="mt-4 text-body text-lg max-w-2xl">Interested in working together or have a question? Reach out through any of the channels below, or use the AI assistant in the bottom-right corner.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Email -->
+          <a href="mailto:aliridaareslan@gmail.com" class="contact-card" id="contact-email">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">aliridaareslan@gmail.com</span>
+          </a>
+
+          <!-- Phone -->
+          <a href="tel:+96170746236" class="contact-card" id="contact-phone">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">70/746 236</span>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/ALYRIDA" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-github">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">ALYRIDA</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/aly-rida-areslan-21b028412/" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-linkedin">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">Ali Rida Areslan</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================
+       FOOTER
+       ======================================== -->
+  <footer class="border-t border-line py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-muted text-sm">2026 Ali Rida Areslan. All rights reserved.</p>
+      <p class="text-muted text-sm">Built with precision.</p>
+    </div>
+  </footer>
+
+  <!-- Chatbot injected via JS -->
+
+</body>
+</html>
