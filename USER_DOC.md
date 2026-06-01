@@ -9,7 +9,7 @@ The Inception stack provides the following services:
   - **Redis:** An in-memory cache to improve WordPress performance.
   - **FTP Server:** Allows file transfer access to the WordPress files.
   - **Adminer:** A web-based database management tool accessible on port `8080`.
-  - **Static Website:** A custom Vite/Node portfolio hosted on port `8081`.
+  - **Static Website:** A custom static HTML/CSS/JS portfolio hosted on port `8081`.
 
 ## Starting and Stopping the Project
 - **Start the project:** Run `make` in your terminal at the root of the project.

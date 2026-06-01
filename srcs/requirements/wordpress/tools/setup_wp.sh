@@ -3,11 +3,16 @@ set -e
 
 WP_PATH=/var/www/html
 DB_PASSWORD=""
+DB_ROOT_PASSWORD=""
 WP_ADMIN_PASSWORD=""
 WP_USER_PASSWORD=""
 
 if [ -f /run/secrets/db_password ]; then
   DB_PASSWORD="$(cat /run/secrets/db_password)"
+fi
+
+if [ -f /run/secrets/db_root_password ]; then
+  DB_ROOT_PASSWORD="$(cat /run/secrets/db_root_password)"
 fi
 
 if [ -f /run/secrets/wp_admin_password ]; then
@@ -30,40 +35,71 @@ fi
 
 mkdir -p "$WP_PATH"
 
-until mysqladmin ping -h "$MYSQL_HOST" -u "$MYSQL_USER" -p"$DB_PASSWORD" --silent; do
-  sleep 1
-done
+  # Use increased memory for WP-CLI PHP execution
+WPCLI="php -d memory_limit=256M /usr/local/bin/wp"
 
-if [ ! -f "$WP_PATH/wp-config.php" ]; then
-  wp core download --path="$WP_PATH" --allow-root
-  wp config create --path="$WP_PATH" \
-    --dbname="$MYSQL_DATABASE" \
-    --dbuser="$MYSQL_USER" \
-    --dbpass="$DB_PASSWORD" \
-    --dbhost="$MYSQL_HOST" \
-    --allow-root
+do_wp_setup() {
+  until mysqladmin ping -h "$MYSQL_HOST" -u root -p"$DB_ROOT_PASSWORD" --silent; do
+    sleep 1
+  done
 
-  wp core install --path="$WP_PATH" \
-    --url="$WP_URL" \
-    --title="$WP_TITLE" \
-    --admin_user="$WP_ADMIN_USER" \
-    --admin_password="$WP_ADMIN_PASSWORD" \
-    --admin_email="$WP_ADMIN_EMAIL" \
-    --skip-email \
-    --allow-root
+  mysql -h "$MYSQL_HOST" -u root -p"$DB_ROOT_PASSWORD" \
+    -e "CREATE DATABASE IF NOT EXISTS $MYSQL_DATABASE;"
+  mysql -h "$MYSQL_HOST" -u root -p"$DB_ROOT_PASSWORD" \
+    -e "CREATE USER IF NOT EXISTS '$MYSQL_USER'@'%' IDENTIFIED BY '$DB_PASSWORD';"
+  mysql -h "$MYSQL_HOST" -u root -p"$DB_ROOT_PASSWORD" \
+    -e "GRANT ALL PRIVILEGES ON ${MYSQL_DATABASE}.* TO '$MYSQL_USER'@'%';"
+  mysql -h "$MYSQL_HOST" -u root -p"$DB_ROOT_PASSWORD" \
+    -e "FLUSH PRIVILEGES;"
 
-  wp user create "$WP_USER" "$WP_USER_EMAIL" \
-    --user_pass="$WP_USER_PASSWORD" \
-    --role=author \
-    --allow-root
+  if [ ! -f "$WP_PATH/wp-config.php" ] || [ ! -f "$WP_PATH/index.php" ]; then
+    TMP_DIR="$(mktemp -d)"
+    wget -q -O "$TMP_DIR/wordpress.tar.gz" "https://wordpress.org/wordpress-6.5.2.tar.gz" || true
+    if [ -f "$TMP_DIR/wordpress.tar.gz" ]; then
+      tar -xzf "$TMP_DIR/wordpress.tar.gz" -C "$TMP_DIR"
+      cp -a "$TMP_DIR/wordpress"/. "$WP_PATH"/
+      rm -rf "$TMP_DIR"
+    fi
 
-  if [ -n "${REDIS_HOST:-}" ]; then
-    wp config set WP_REDIS_HOST "$REDIS_HOST" --add --type=constant --path="$WP_PATH" --allow-root
-    wp plugin install redis-cache --activate --allow-root
-    wp redis enable --allow-root
+    $WPCLI config create --path="$WP_PATH" \
+      --dbname="$MYSQL_DATABASE" \
+      --dbuser="$MYSQL_USER" \
+      --dbpass="$DB_PASSWORD" \
+      --dbhost="$MYSQL_HOST" \
+      --allow-root || true
+
+    $WPCLI core install --path="$WP_PATH" \
+      --url="$WP_URL" \
+      --title="$WP_TITLE" \
+      --admin_user="$WP_ADMIN_USER" \
+      --admin_password="$WP_ADMIN_PASSWORD" \
+      --admin_email="$WP_ADMIN_EMAIL" \
+      --skip-email \
+      --allow-root || true
+
+    $WPCLI user create "$WP_USER" "$WP_USER_EMAIL" \
+      --user_pass="$WP_USER_PASSWORD" \
+      --role=author \
+      --path="$WP_PATH" \
+      --allow-root || true
+
+    if [ -n "${REDIS_HOST:-}" ]; then
+      $WPCLI config set WP_REDIS_HOST "$REDIS_HOST" --add --type=constant --path="$WP_PATH" --allow-root || true
+      $WPCLI plugin install redis-cache --activate --path="$WP_PATH" --allow-root || true
+      $WPCLI redis enable --path="$WP_PATH" --allow-root || true
+    fi
   fi
+
+  chown -R nobody:nobody "$WP_PATH" || true
+}
+
+# If WordPress files are missing, run setup in background while we start php-fpm
+if [ ! -f "$WP_PATH/wp-config.php" ] || [ ! -f "$WP_PATH/index.php" ]; then
+  echo "[setup_wp] WordPress not found. Bootstrapping in background."
+  do_wp_setup &
+else
+  chown -R nobody:nobody "$WP_PATH" || true
 fi
 
-chown -R nobody:nobody "$WP_PATH"
-
+# Start php-fpm as the main process so Nginx can connect immediately
 exec php-fpm82 -F

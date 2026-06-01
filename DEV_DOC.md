@@ -2,7 +2,7 @@
 
 ## Setting up the Environment
 To set up the project from scratch:
-1. Ensure the host machine runs Linux/Windows with Docker and Docker Compose installed.
+1. Ensure the host machine is a Virtual Machine running a Linux distribution (e.g., Debian) with Docker and Docker Compose installed.
 2. Verify that the `secrets/` directory contains all required password files: `db_password.txt`, `db_root_password.txt`, `wp_admin_password.txt`, `wp_user_password.txt`, and `ftp_password.txt`.
 3. Check `srcs/.env` to confirm the environment variables (e.g., `DOMAIN_NAME`, `WP_ADMIN_USER`, etc.). 
 4. The project maps host volumes to `/home/aareslan/data/wordpress` and `/home/aareslan/data/mariadb`. The Makefile will automatically create these directories when running `make setup` or `make`.

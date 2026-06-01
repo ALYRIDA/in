@@ -19,6 +19,7 @@ RUN apk update && apk add --no-cache \
     php82-iconv \
     php82-gd \
     php82-tokenizer \
+    php82-ctype \
     php82-xmlwriter \
     php82-simplexml \
     mariadb-client \
