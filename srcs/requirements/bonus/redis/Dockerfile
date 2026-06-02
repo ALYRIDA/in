@@ -1,6 +1,7 @@
 FROM alpine:3.19
 
-RUN apk add --no-cache redis
+RUN sed -i 's/https/http/g' /etc/apk/repositories && \
+    apk add --no-cache redis
 
 COPY conf/redis.conf /etc/redis.conf
 

@@ -1,6 +1,7 @@
 FROM alpine:3.19
 
-RUN apk add --no-cache vsftpd openssl
+RUN sed -i 's/https/http/g' /etc/apk/repositories && \
+    apk add --no-cache vsftpd openssl
 
 COPY conf/vsftpd.conf /etc/vsftpd/vsftpd.conf
 COPY tools/start_ftp.sh /start_ftp.sh
