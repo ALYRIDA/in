@@ -1,0 +1,14 @@
+# Secrets and Environment Variables
+secrets/
+.env
+*.env
+**/.env
+
+# Temporary and Editor Files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log

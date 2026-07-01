@@ -1,7 +1,6 @@
 FROM alpine:3.19
 
-RUN sed -i 's/https/http/g' /etc/apk/repositories && \
-    apk add --no-cache \
+RUN apk add --no-cache \
     php82 \
     php82-mysqli \
     php82-json \

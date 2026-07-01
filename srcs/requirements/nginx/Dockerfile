@@ -1,7 +1,6 @@
 FROM alpine:3.19
 
-RUN sed -i 's/https/http/g' /etc/apk/repositories && \
-    apk update && apk add --no-cache \
+RUN apk update && apk add --no-cache \
     nginx \
     openssl \
     netcat-openbsd
